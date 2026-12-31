@@ -27,6 +27,7 @@ label.on b{text-decoration:line-through;color:var(--mut)}a{color:inherit}:focus-
 .have{display:flex;gap:4px;margin-top:auto;padding-top:8px}.have button{width:40px;height:40px;padding:0;font-size:20px;flex:none}.have input{width:100%;min-width:0;height:40px;text-align:center;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 #ready{margin-top:14px}#ready .tiles{padding:10px 12px 12px}.one{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--mut);border-radius:99px;font-size:11px;font-weight:600;color:var(--mut)}label .do{color:var(--ink);font-size:14px;margin:2px 0}
 .filters select{font:inherit;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:8px}.up{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px}.up h3{margin:0;font-size:16px}.up .tag{display:inline-block}.up small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.up .miss{color:var(--ink);font-size:14px;margin:6px 0 0}.up button{margin-top:10px;min-height:40px;background:#2b7f83;border-color:#2b7f83;color:#fff}.up .prog{margin:8px 0 0}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}#toast[hidden]{display:none}#toast button{color:inherit;border-color:currentColor}
 .jump{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:14px}
 button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
@@ -39,7 +40,8 @@ button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line
 <div class="rule"><b>Active quest items</b>Keep until handed in.</div>
 <div class="rule"><b>Your loadout gear</b>Keep your guns, shields and good mods, plus a backup.</div></div>
 <p class="jump"><a href="#finished">Mark finished stations</a><a href="#quests">Mark finished quests</a><span id="total"></span></p>
-<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><p>Enter how many you have of each item. Ticking a level or quest takes its items off your count.</p><p id="none"></p>
+<h2 id="upgrade">What can I upgrade?</h2><p id="uphint"></p><div id="ups" class="ups"></div>
+<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><p>The big number is how many more you need. Put how many you have in the box. Ticking a level or quest takes its items off your count.</p><p id="none"></p>
 <div id="keepers"><div id="nextbox"><h3 class="sub">Next up</h3><p>For your open quests and the next level of each station.</p><div class="tiles" id="next"></div></div>
 <div id="laterbox"><h3 class="sub">Later</h3><div class="tiles" id="tiles"></div></div>
 <details class="card" id="ready" style="--c:#2b7f83"><summary><h3>Got enough</h3><span class="count"></span></summary><p class="hint">Don't sell these yet. Keep them until you've used them.</p><div class="tiles" id="got"></div></details></div>
@@ -199,15 +201,23 @@ let have={};try{have=JSON.parse(localStorage.getItem("arckeep-have"))||{}}catch(
 function save(){try{localStorage.setItem("arckeep",JSON.stringify(done));localStorage.setItem("arckeep-have",JSON.stringify(have))}catch(e){}}
 let need={};
 function isNext(x){if(isQ(x))return isOpen(x);const n=st(x),l=lv(x);return !inSt(n).some(y=>!done[y[1]]&&lv(y)<l)&&(n!="Research"||l<2||!!done["Outpost Room "+l])}
-function tile(n){const t=need[n];return `<div class="tile" data-n="${n}" style="--c:${C[t.s]}"><div class="n"></div><div class="m">${n}</div>${t.now?`<small class="ink">Now: ${t.now} for ${t.nu.join(", ")}</small>`:""}${t.u.length?`<small>${t.now?"Later: ":""}${t.u.join(", ")}</small>`:""}${AREA[n]?`<small>Find: ${AREA[n]}</small>`:""}<div class="have"><button data-d="-1" aria-label="One less ${n}">−</button><input inputmode="numeric" aria-label="How many ${n} you have" value="${have[n]||0}"><button data-d="1" aria-label="One more ${n}">+</button></div></div>`}
-function paint(d){const n=d.dataset.n,h=have[n]||0,q=need[n].q;d.classList.toggle("enough",h>=q);d.querySelector(".n").innerHTML=h>=q?`${q} <span>got enough</span>`:h?`${h} <span>of ${q}</span>`:q}
+function tile(n){const t=need[n];return `<div class="tile" data-n="${n}" style="--c:${C[t.s]}"><div class="n"></div><div class="m">${n}</div>${t.now?`<small class="ink now"></small>`:""}${t.u.length?`<small>${t.now?"Later: ":""}${t.u.join(", ")}</small>`:""}${AREA[n]?`<small>Find: ${AREA[n]}</small>`:""}<div class="have"><button data-d="-1" aria-label="One less ${n}" title="One less">−</button><input inputmode="numeric" aria-label="How many ${n} you have" value="${have[n]||0}"><button data-d="1" aria-label="One more ${n}">+</button></div></div>`}
+function paint(d){const n=d.dataset.n,h=have[n]||0,q=need[n].q;d.classList.toggle("enough",h>=q);d.querySelector(".n").innerHTML=h>=q?"<span>Got all</span> "+q:`${q-h} <span>more</span>`;
+const w=d.querySelector(".now"),t=need[n];if(w)w.textContent=h>=t.now?`Now: enough for ${t.nu.join(", ")}`:`Now: ${t.now-h} more for ${t.nu.join(", ")}`}
 function tiles(){need={};for(const x of G){if(done[x[1]])continue;const nx=isNext(x);for(const[n,q]of x[2]){const t=need[n]=need[n]||{q:0,now:0,u:[],nu:[],s:x[0]};t.q+=q;if(nx){t.now+=q;t.nu.push(x[1])}else t.u.push(x[1])}}
 const f=$("q").value.trim().toLowerCase(),order=Object.keys(C),k=Object.keys(need).filter(n=>n.toLowerCase().includes(f)).sort((a,b)=>order.indexOf(need[a].s)-order.indexOf(need[b].s)||a.localeCompare(b));
 const h=n=>have[n]||0,got=k.filter(n=>h(n)>=need[n].q),next=k.filter(n=>h(n)<need[n].now),later=k.filter(n=>!got.includes(n)&&!next.includes(n));
 for(const[id,box,a]of[["next","nextbox",next],["tiles","laterbox",later],["got","ready",got]]){$(id).innerHTML=a.map(tile).join("");$(box).classList.toggle("gone",!a.length)}
 $("ready").querySelector(".count").textContent=got.length;if(f&&got.length)$("ready").open=true;document.querySelectorAll(".tile").forEach(paint);
-$("none").textContent=k.length?"":"Nothing on your remaining list matches.";$("zero").disabled=!Object.values(have).some(Boolean)}
-function count(d,v){const n=d.dataset.n;v=Math.min(9999,Math.max(0,v||0));if(v)have[n]=v;else delete have[n];save();paint(d);$("zero").disabled=!Object.values(have).some(Boolean)}
+ups();$("none").textContent=k.length?"":"Nothing on your remaining list matches.";$("zero").disabled=!Object.values(have).some(Boolean)}
+function ups(){const h=n=>have[n]||0,all=G.filter(x=>!isQ(x)&&!done[x[1]]&&isNext(x)).map(x=>({x,miss:x[2].filter(([n,q])=>h(n)<q),p:x[2].reduce((a,[n,q])=>a+Math.min(1,h(n)/q),0)/x[2].length}));
+const ready=all.filter(u=>!u.miss.length),near=all.filter(u=>u.miss.length&&u.p>0).sort((a,b)=>b.p-a.p||a.miss.length-b.miss.length).slice(0,3);
+const card=(u,ok)=>{const x=u.x,n=st(x),clash=ok?x[2].map(a=>a[0]).filter(i=>ready.reduce((a,r)=>a+(r.x[2].find(y=>y[0]==i)||[0,0])[1],0)>h(i)):[];
+return `<div class="up" style="--c:${C[x[0]]}"><h3>${x[1]}${ok?'<span class="tag">Ready to upgrade</span>':'<span class="one">Almost there</span>'}</h3>`+(ok?`<small>Uses ${list(x[2])}</small>`:`<div class="prog"><i style="width:${100*u.p}%"></i></div><p class="miss">Still need ${u.miss.map(([i,q])=>q-h(i)+" more "+i).join(", ")}</p>`)+
+(x[0]=="Outpost and research"||x[1]=="Gunsmith 4"?"<small>You also need the Outpost.</small>":"")+(clash.length?`<small>Another ready upgrade uses ${clash.join(" and ")} too, and you don't have enough for both.</small>`:"")+(ok?`<button data-up="${G.indexOf(x)}">I've upgraded it</button>`:"")+"</div>"};
+$("ups").innerHTML=ready.map(u=>card(u,true)).join("")+near.map(u=>card(u,false)).join("");
+$("uphint").textContent=!all.length?"Every station is fully upgraded.":ready.length+near.length?"Based on the counts you've entered below.":"Enter what you have below, and the upgrades you can do or are close to show up here."}
+function count(d,v){const y=d.getBoundingClientRect().top;const n=d.dataset.n;v=Math.min(9999,Math.max(0,v||0));if(v)have[n]=v;else delete have[n];save();paint(d);ups();$("zero").disabled=!Object.values(have).some(Boolean);scrollBy({top:d.getBoundingClientRect().top-y,behavior:"instant"})}
 const st=x=>x[4]||x[1].replace(/ \d+$/,""),lv=x=>+x[1].match(/\d+$/)[0],isQ=x=>x[0]=="Quests";
 const names=[...new Set(G.map(st))],inSt=n=>G.filter(x=>st(x)==n),byName=Object.fromEntries(G.map(x=>[x[1],x]));
 const TITLE={"Outpost Room":"Outpost rooms"},HINT={Gunsmith:"Level 4 needs the Outpost.",Research:"Each level needs the matching Outpost level.",...Object.fromEntries(QL.map(l=>[l[0],l[1]]))};
@@ -225,7 +235,7 @@ const o=isOpen(x),on=x[3][2],ok=(filter=="all"||(filter=="open"?o:x[2].length&&!
 if(isQ(xs[0])){d.classList.toggle("gone",!any);shown+=any}}
 $("noq").textContent=shown?"":"No quests match these filters.";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==filter));
 const t=G.filter(x=>done[x[1]]).length;$("total").textContent=t+" of "+G.length+" finished";$("reset").disabled=!t}
-let before,timer;const snap=()=>({done:{...done},have:{...have}});const refresh=()=>{const h=$("finished"),y=h.getBoundingClientRect().top;save();sync();tiles();scrollBy({top:h.getBoundingClientRect().top-y,behavior:"instant"})};
+let before,timer;const snap=()=>({done:{...done},have:{...have}});const refresh=()=>{const h=$($("finished").getBoundingClientRect().top<innerHeight?"finished":"upgrade"),y=h.getBoundingClientRect().top;save();sync();tiles();scrollBy({top:h.getBoundingClientRect().top-y,behavior:"instant"})};
 function toast(text,old){before=old;$("toast").firstElementChild.textContent=text;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,10000)}
 $("groups").onchange=$("lines").onchange=e=>{const x=G[e.target.dataset.i],on=e.target.checked,old=snap();let more=0;const used=[];const set=k=>{if(!!done[k]!=on){done[k]=on;if(k!=x[1])more++}};set(x[1]);
 if(!isQ(x)){for(const y of inSt(st(x)))if(on?lv(y)<lv(x):lv(y)>lv(x))set(y[1])}else if(on)needs(x).forEach(set);
@@ -250,6 +260,7 @@ see("Done. The quests below should be open for you. If one isn't in your game, e
 $("keepers").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const d=b.closest(".tile"),i=d.querySelector("input");count(d,(have[d.dataset.n]||0)+ +b.dataset.d);i.value=have[d.dataset.n]||0};
 $("keepers").oninput=e=>{const d=e.target.closest(".tile");if(d)count(d,parseInt(e.target.value.replace(/\D/g,""),10))};
 $("keepers").addEventListener("focusin",e=>{if(e.target.matches(".have input"))e.target.select()});
+$("ups").onclick=e=>{const i=e.target.dataset.up;if(i)document.querySelector(`#groups input[data-i="${i}"]`).click()};
 $("zero").onclick=()=>{if(!confirm("Set all your counts back to 0? You can't undo this."))return;have={};$("toast").hidden=true;refresh()};
 $("map").innerHTML+=["Dam","Buried City","Spaceport","Blue Gate","Riven Tides","Stella Montis","Pendola Pass","Frigate"].map(m=>`<option>${m}</option>`).join("");
 $("map").onchange=()=>{map=$("map").value;if(map)filter="open";sync();if(map)document.querySelectorAll("#lines .card").forEach(d=>d.open=true)};
