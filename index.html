@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARC Raiders Keep List</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARC Raiders Quests and Materials Guide</title><style>
 :root{color-scheme:light dark;--bg:#f4efe4;--card:#fffdf8;--ink:#1d2227;--mut:#66707a;--line:#ddd5c4}
 @media(prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1d2228;--ink:#eee9dd;--mut:#9aa3ac;--line:#333b44}}
 html{overflow-anchor:none}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
@@ -20,14 +20,18 @@ summary h3{margin:0;font-size:16px;flex:1}summary::after{content:"";width:8px;he
 label{display:flex;gap:10px;padding:8px;min-height:44px;border-radius:6px;cursor:pointer}label:hover{background:var(--bg)}
 label input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#2b7f83}label b{display:block;font-weight:600}label small{display:block;color:var(--mut);font-size:13px}
 label.on b{text-decoration:line-through;color:var(--mut)}a{color:inherit}:focus-visible{outline:2px solid #2b9da2;outline-offset:2px}
-.line label b{display:inline}label.gone,.card.gone{display:none}label .ink{color:var(--ink)}.tag{display:none;margin-left:8px;padding:1px 8px;border-radius:99px;background:#2b7f83;color:#fff;font-size:11px;font-weight:700}label.open .tag{display:inline-block}
+.line label b{display:inline}label.gone,.card.gone,.gone{display:none}label .ink{color:var(--ink)}.tag{display:none;margin-left:8px;padding:1px 8px;border-radius:99px;background:#2b7f83;color:#fff;font-size:11px;font-weight:700}label.open .tag{display:inline-block}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters button{min-height:40px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #seen{margin-top:12px}.pick{padding:0 12px 12px}.pick label{display:block;min-height:0;padding:0;cursor:default}.pick label:hover{background:none}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){margin:4px 0 10px}.chips button{min-height:40px;text-align:left}#picked button{background:var(--ink);color:var(--bg)}#apply:enabled{background:#2b7f83;border-color:#2b7f83;color:#fff}
+.sub{font-size:16px;margin:18px 0 4px}#next,#tiles{margin-top:8px}.tiles{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.tile{display:flex;flex-direction:column}.tile .n span{font-size:16px;font-weight:600}.tile .ink{color:var(--ink)}.tile.enough{opacity:.7}
+.have{display:flex;gap:4px;margin-top:auto;padding-top:8px}.have button{width:40px;height:40px;padding:0;font-size:20px;flex:none}.have input{width:100%;min-width:0;height:40px;text-align:center;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#ready{margin-top:14px}#ready .tiles{padding:10px 12px 12px}.one{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--mut);border-radius:99px;font-size:11px;font-weight:600;color:var(--mut)}label .do{color:var(--ink);font-size:14px;margin:2px 0}
+.filters select{font:inherit;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}#toast[hidden]{display:none}#toast button{color:inherit;border-color:currentColor}
 .jump{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:14px}
 button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
 </style></head><body><main>
-<h1>ARC Raiders: do not sell or recycle</h1><div class="bar"><i style="background:#4fc3c7"></i><i style="background:#8bc34a"></i><i style="background:#f4c430"></i><i style="background:#d94b3d"></i></div>
+<h1>ARC Raiders Quests and Materials Guide</h1><div class="bar"><i style="background:#4fc3c7"></i><i style="background:#8bc34a"></i><i style="background:#f4c430"></i><i style="background:#d94b3d"></i></div>
 <p>Checked December 30, 2026 (update 2.9.0). Tick off what you've finished and the counts drop.</p>
 <div class="rules">
 <div class="rule"><b>Blueprints you haven't learned</b>Learn them first.</div>
@@ -35,14 +39,18 @@ button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line
 <div class="rule"><b>Active quest items</b>Keep until handed in.</div>
 <div class="rule"><b>Your loadout gear</b>Keep your guns, shields and good mods, plus a backup.</div></div>
 <p class="jump"><a href="#finished">Mark finished stations</a><a href="#quests">Mark finished quests</a><span id="total"></span></p>
-<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><div class="tiles" id="tiles"></div><p id="none"></p>
+<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><p>Enter how many you have of each item. Ticking a level or quest takes its items off your count.</p><p id="none"></p>
+<div id="keepers"><div id="nextbox"><h3 class="sub">Next up</h3><p>For your open quests and the next level of each station.</p><div class="tiles" id="next"></div></div>
+<div id="laterbox"><h3 class="sub">Later</h3><div class="tiles" id="tiles"></div></div>
+<details class="card" id="ready" style="--c:#2b7f83"><summary><h3>Got enough</h3><span class="count"></span></summary><p class="hint">Don't sell these yet. Keep them until you've used them.</p><div class="tiles" id="got"></div></details></div>
+<p>Card colour: blue workshop, green Scrappy, yellow Outpost, red quests only.</p><p class="jump"><button id="zero">Clear my counts</button></p>
 <h2 id="finished">What have you finished?</h2><p>Ticking a level also ticks the earlier ones.</p>
 <div id="groups" class="cards"></div>
-<h2 id="quests">Quests</h2><p>Each questline is in unlock order. Ticking a quest also ticks every quest it needs, so start with the furthest one you've done.</p>
+<h2 id="quests">Quests</h2><p>Each questline is in unlock order. Ticking a quest also ticks every quest it needs, so start with the furthest one you've done. "One round" means you have to do it all in a single round.</p>
 <details class="card" id="seen" style="--c:#2b7f83"><summary><h3>Not sure where you are? Pick the quests you see</h3></summary><div class="pick">
 <label for="see">Type a quest that's in your game's quest list right now</label><input type="search" id="see" autocomplete="off" placeholder="For example: A Better Use"><div id="hits" class="chips"></div>
 <div id="picked" class="chips"></div><p id="plan" role="status"></p><button id="apply" disabled>Tick everything before these</button></div></details>
-<div class="filters" id="filters"><button data-f="all">All</button><button data-f="open">Open now</button><button data-f="items">Needs items</button></div><p id="noq"></p>
+<div class="filters" id="filters"><button data-f="all">All</button><button data-f="open">Open now</button><button data-f="items">Needs items</button><select id="map" aria-label="Map"><option value="">Any map</option></select></div><p id="noq"></p>
 <div id="lines" class="cards"></div><p class="jump"><button id="reset">Untick everything</button><a href="#keep">Back to the keep list</a></p>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <p>Not on this list: check the in-game tracker before you sell, since new patches and projects can change what's needed. Quest list from the community wiki may be incomplete. Flickering Flames Part 2 was due to end December 28 and Expeditions are paused, so neither is counted.</p>
@@ -50,171 +58,180 @@ button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line
 const W=[["Workshop","Gunsmith 1",[["Metal Parts",20],["Rubber Parts",30]]],["Workshop","Gunsmith 2",[["Rusted Tools",3],["Mechanical Components",5],["Wasp Driver",8]]],["Workshop","Gunsmith 3",[["Rusted Gear",3],["Advanced Mechanical Components",5],["Sentinel Firing Core",4]]],["Workshop","Gunsmith 4",[["Radial Press",3],["Magnetic Accelerator",3],["Emperor Modulator",1]]],["Workshop","Gear Bench 1",[["Plastic Parts",25],["Fabric",30]]],["Workshop","Gear Bench 2",[["Power Cable",3],["Electrical Components",5],["Hornet Driver",5]]],["Workshop","Gear Bench 3",[["Industrial Battery",3],["Advanced Electrical Components",5],["Bastion Cell",6]]],["Workshop","Medical Lab 1",[["Fabric",50],["ARC Alloy",6]]],["Workshop","Medical Lab 2",[["Cracked Bioscanner",2],["Durable Cloth",5],["Tick Pod",8]]],["Workshop","Medical Lab 3",[["Rusted Shut Medical Kit",3],["Antiseptic",8],["Surveyor Vault",5]]],["Workshop","Explosives 1",[["Chemicals",50],["ARC Alloy",6]]],["Workshop","Explosives 2",[["Synthesized Fuel",3],["Crude Explosives",5],["Pop Trigger",5]]],["Workshop","Explosives 3",[["Laboratory Reagents",3],["Explosive Compound",5],["Rocketeer Driver",3]]],["Workshop","Utility 1",[["Plastic Parts",50],["ARC Alloy",6]]],["Workshop","Utility 2",[["Damaged Heat Sink",2],["Electrical Components",5],["Snitch Scanner",6]]],["Workshop","Utility 3",[["Fried Motherboard",3],["Advanced Electrical Components",5],["Leaper Pulse Unit",4]]],["Workshop","Refiner 1",[["Metal Parts",60],["ARC Powercell",5]]],["Workshop","Refiner 2",[["Toaster",3],["ARC Motion Core",5],["Fireball Burner",8]]],["Workshop","Refiner 3",[["Motor",3],["ARC Circuitry",10],["Bombardier Cell",6]]],["Scrappy","Scrappy 2",[["Dog Collar",1]]],["Scrappy","Scrappy 3",[["Lemon",3],["Apricot",3]]],["Scrappy","Scrappy 4",[["Prickly Pear",6],["Olives",6],["Cat Bed",1]]],["Scrappy","Scrappy 5",[["Mushroom",12],["Apricot",12],["Very Comfortable Pillow",3]]],["Outpost and research","Outpost Room 2",[["Steel Cable",3],["Sheet Metal",20],["Cable Stripper",3]]],["Outpost and research","Outpost Room 3",[["Epoxy Bucket",3],["Planks",35],["Hand Drill",3]]],["Outpost and research","Outpost Room 4",[["Sheet Metal",40],["Laser Level",3],["Insulation Roll",3]]],["Outpost and research","Research 1",[["Mini Pump",3],["Planks",35],["Battered Paperback",5]]],["Outpost and research","Research 2",[["Calculator",3],["Raider Logbook",3],["Skulker Targeter",5]]],["Outpost and research","Research 3",[["Differential Microphone",3],["Exodus Technical Handbook",3],["Bully Fragmenter",6]]],["Outpost and research","Research 4",[["Thermal Shaker",3],["ARC Data Module",3],["Frigate Inductor",1]]]];
 const QL=[
 ["Start here","",[
-["Picking Up The Pieces","Shani","Any map",[],[],"",""],
-["Clearer Skies","Shani","Any map",["Picking Up The Pieces"],[["ARC Alloy",3]],"",""],
-["Trash Into Treasure","Shani","Any map",["Picking Up The Pieces"],[["Battery",1],["Wires",6]],"",""],
-["Off The Radar","Shani","Any map",["Clearer Skies","Trash Into Treasure"],[],"",""],
-["A Bad Feeling","Celeste","Any map",["Off The Radar"],[],"",""]]],
+["Picking Up The Pieces","Shani","Any map",[],[],"","","Go to any area with a loot icon on your map and loot 3 containers.",0],
+["Clearer Skies","Shani","Any map",["Picking Up The Pieces"],[["ARC Alloy",3]],"","","Destroy 3 ARC and bring Shani their alloy.",0],
+["Trash Into Treasure","Shani","Any map",["Picking Up The Pieces"],[["Battery",1],["Wires",6]],"","","Collect the wires and battery for Shani.",0],
+["Off The Radar","Shani","Any map",["Clearer Skies","Trash Into Treasure"],[],"","","Fix the antenna on the roof of any Field Depot.",1],
+["A Bad Feeling","Celeste","Any map",["Off The Radar"],[],"","","Find and search an ARC Probe or ARC Courier.",0]]],
 ["Apollo's grenade line","Starts after A Bad Feeling.",[
-["Safe Passage","Apollo","Any map",["A Bad Feeling"],[],"",""],
-["Collision Course","Tian Wen","Any map",["Safe Passage"],[["Comet Igniter",1]],"",""],
-["What Goes Around","Apollo","Any map",["Safe Passage"],[],"",""],
-["Sparks Fly","Apollo","Any map",["What Goes Around"],[],"",""],
-["The League","Apollo","Dam, Buried City",["Sparks Fly"],[["Bicycle Pump",1],["Deflated Football",1]],"",""],
-["Test Case","Apollo","Any map",["The League"],[["Fireball Burner",1],["Firefly Burner",1],["Hornet Driver",1]],"",""]]],
+["Safe Passage","Apollo","Any map",["A Bad Feeling"],[],"","","Destroy 2 ARC with explosive grenades. Apollo gives you some.",0],
+["Collision Course","Tian Wen","Any map",["Safe Passage"],[["Comet Igniter",1]],"","","Destroy a Comet and bring its igniter to Tian Wen.",0],
+["What Goes Around","Apollo","Any map",["Safe Passage"],[["Fireball Burner",1]],"","","Destroy any ARC using a Fireball Burner.",0],
+["Sparks Fly","Apollo","Any map",["What Goes Around"],[],"","","Destroy a Hornet with a grenade.",0],
+["The League","Apollo","Dam, Buried City",["Sparks Fly"],[["Bicycle Pump",1],["Deflated Football",1]],"","","Photograph the goal by Dam's Water Towers and the football magazines in a Buried City kiosk, then hand in the ball and pump.",0],
+["Test Case","Apollo","Any map",["The League"],[["Fireball Burner",1],["Firefly Burner",1],["Hornet Driver",1]],"","","Destroy a Firefly, then hand in the three ARC parts.",0]]],
 ["Main line, part 1","Starts after A Bad Feeling. Buried City opens at 6 rounds, Spaceport at 12.",[
-["Hatch Repairs","Shani","Any map",["A Bad Feeling"],[],"",""],
-["The Right Tool","Tian Wen","Any map",["A Bad Feeling"],[],"",""],
-["A Better Use","Tian Wen","Dam, Buried City, Spaceport, Blue Gate",["The Right Tool"],[],"",""],
-["Down to Earth","Shani","Any map",["Hatch Repairs"],[],"",""],
-["Greasing Her Palms","Celeste","Dam, Buried City, Spaceport",["A Better Use"],[],"",""],
-["The Trifecta","Shani","Any map",["Down to Earth"],[["Hornet Driver",2],["Snitch Scanner",2],["Wasp Driver",2]],"",""],
-["Doctor's Orders","Lance","Any map",["Greasing Her Palms"],[["Antiseptic",2],["Durable Cloth",1],["Great Mullein",1],["Syringe",1]],"",""],
-["Dormant Barons","Shani","Dam, Spaceport, Blue Gate",["Greasing Her Palms","The Trifecta"],[],"",""],
-["Dust on the Wires","Shani","Spaceport",["The Trifecta"],[],"Scout Patrol Note",""],
-["Clamoring for Attention","Shani","Blue Gate",["Dormant Barons"],[["Battery",1],["Wires",3]],"",""],
-["Medical Merchandise","Lance","Dam, Buried City, Spaceport",["Doctor's Orders"],[],"",""],
-["Mixed Signals","Shani","Any map",["Dormant Barons"],[["Surveyor Vault",1]],"",""],
-["Waking the Grid","Shani","Spaceport",["Dust on the Wires"],[],"",""],
-["What We Left Behind","Tian Wen","Dam, Buried City, Spaceport",["Dormant Barons"],[],"",""],
-["A Reveal in Ruins","Lance","Buried City",["Medical Merchandise"],[],"ESR Analyzer",""],
-["Broken Monument","Tian Wen","Dam",["What We Left Behind"],[],"First Wave Compass, First Wave Rations, First Wave Tape",""],
-["A Lay Of The Land","Shani","Spaceport",["A Reveal in Ruins"],[],"LiDAR Scanner",""],
-["Marked For Death","Tian Wen","Buried City",["Broken Monument"],[],"",""],
-["Straight Record","Celeste","Dam",["Broken Monument"],[],"",""],
-["Eyes in the Sky","Shani","Dam, Buried City, Spaceport",["A Lay Of The Land"],[],"",""],
-["Keeping The Memory","Celeste","Dam",["Straight Record"],[],"",""],
-["Market Correction","Tian Wen","Buried City",["Marked For Death"],[],"",""],
-["A Balanced Harvest","Celeste","Dam",["Eyes in the Sky"],[],"",""],
-["After Rain Comes","Celeste","Buried City",["Eyes in the Sky"],[["Battery",2],["Wires",5]],"",""],
-["Echoes Of Victory Ridge","Celeste","Dam",["Keeping The Memory"],[],"Major Aiva's Patch",""],
-["Eyes On The Prize","Tian Wen","Buried City",["Market Correction"],[["Wires",3]],"",""],
-["Industrial Espionage","Tian Wen","Buried City",["Eyes On The Prize"],[],"",""],
-["Untended Garden","Celeste","Dam",["A Balanced Harvest"],[],"",""],
-["The Root of the Matter","Celeste","Buried City",["Untended Garden"],[],"Experimental Seed Sample",""],
-["Unexpected Initiative","Tian Wen","Buried City",["Echoes Of Victory Ridge","Industrial Espionage"],[],"Moisture Meter, Nutrient Meter",""],
-["A Symbol of Unification","Celeste","Dam",["Unexpected Initiative"],[],"Raider Flag",""],
-["Celeste's Journals","Celeste","Dam",["A Symbol of Unification"],[],"2 Celeste's Journal",""],
-["Out Of The Shadows","Shani","Any map",["A Symbol of Unification","Sparks Fly"],[["Rocketeer Driver",1]],"",""],
-["The Major's Footlocker","Tian Wen","Dam",["A Symbol of Unification"],[],"Major Aiva's Mementos",""],
-["Back on Top","Tian Wen","Dam, Buried City, Spaceport, Blue Gate",["Celeste's Journals","Eyes in the Sky","The Major's Footlocker"],[],"",""],
-["Our Presence up There","Shani","Dam",["Back on Top"],[],"",""],
-["Lost In Transmission","Shani","Spaceport",["Our Presence up There"],[],"",""],
-["Communication Hideout","Shani","Buried City",["Lost In Transmission"],[],"",""]]],
+["Hatch Repairs","Shani","Any map",["A Bad Feeling"],[],"","","Repair the leaking pipes near a Raider Hatch.",0],
+["The Right Tool","Tian Wen","Any map",["A Bad Feeling"],[],"","","Destroy a Fireball, a Hornet and a Turret.",0],
+["A Better Use","Tian Wen","Dam, Buried City, Spaceport, Blue Gate",["The Right Tool"],[],"","","Request a Supply Drop at a Call Station, then loot it.",0],
+["Down to Earth","Shani","Any map",["Hatch Repairs"],[],"","","Carry a Field Crate to the Supply Station at a Field Depot and collect the reward.",1],
+["Greasing Her Palms","Celeste","Dam, Buried City, Spaceport",["A Better Use"],[],"","","Visit Dam's locked Water Treatment Control room, Spaceport's rocket thrusters by Rocket Assembly, and floor 6 of Buried City's Space Travel Building.",0],
+["The Trifecta","Shani","Any map",["Down to Earth"],[["Hornet Driver",2],["Snitch Scanner",2],["Wasp Driver",2]],"","","Destroy 2 Snitches, 2 Wasps and 2 Hornets, shoot off 2 Wasp and 4 Hornet thrusters, and hit a Firefly's fuel tank.",0],
+["Doctor's Orders","Lance","Any map",["Greasing Her Palms"],[["Antiseptic",2],["Durable Cloth",1],["Great Mullein",1],["Syringe",1]],"","","Collect the medical supplies for Lance.",0],
+["Dormant Barons","Shani","Dam, Spaceport, Blue Gate",["Greasing Her Palms","The Trifecta"],[],"","","Loot a Baron Husk.",0],
+["Dust on the Wires","Shani","Spaceport",["The Trifecta"],[],"Scout Patrol Note","","Use the Field Radio at a depot in the east, check the old Raider Tower, then find the scouts' note near the Maintenance Hangar.",1],
+["Clamoring for Attention","Shani","Blue Gate",["Dormant Barons"],[["Battery",1],["Wires",3]],"","","Repair the siren by the Warehouse Complex, power the boom box in the Village, and sound a bus horn by the Checkpoint.",0],
+["Medical Merchandise","Lance","Dam, Buried City, Spaceport",["Doctor's Orders"],[],"","","Search containers in Spaceport's Departure exam rooms (2), Buried City's Hospital (3) and Dam's Research medical room (2).",0],
+["Mixed Signals","Shani","Any map",["Dormant Barons"],[["Surveyor Vault",1]],"","","Destroy a Surveyor and take its vault.",0],
+["Waking the Grid","Shani","Spaceport",["Dust on the Wires"],[],"","","Turn on the sensors in a Guard Tower, start the Security Control Center in Departure, then search the Arrival Building's Data Office.",0],
+["What We Left Behind","Tian Wen","Dam, Buried City, Spaceport",["Dormant Barons"],[],"","","Search the Raider Camp under Buried City's Parking Garage, Dam's South Swamp Outpost and Bilguun's Hideout at Spaceport.",0],
+["A Reveal in Ruins","Lance","Buried City",["Medical Merchandise"],[],"ESR Analyzer","","Search Buried City's pharmacies for the analyzer.",1],
+["Broken Monument","Tian Wen","Dam",["What We Left Behind"],[],"First Wave Compass, First Wave Rations, First Wave Tape","","Find the compass, tape and rations around the monument by the Scrap Yard.",1],
+["A Lay Of The Land","Shani","Spaceport",["A Reveal in Ruins"],[],"LiDAR Scanner","","Find the shipping notes in Jiangsu Warehouse, then the scanner upstairs in Control Tower A6.",1],
+["Marked For Death","Tian Wen","Buried City",["Broken Monument"],[],"","","Find Tian Wen's cache near the Su Durante Warehouses and follow the clues.",0],
+["Straight Record","Celeste","Dam",["Broken Monument"],[],"","","Find the old EMP trap at Victory Ridge, turn off its 3 power switches and shut it down.",0],
+["Eyes in the Sky","Shani","Dam, Buried City, Spaceport",["A Lay Of The Land"],[],"","","Install scanners on Dam's Control Tower, Spaceport's Communications Tower and Buried City's Galleria sign.",0],
+["Keeping The Memory","Celeste","Dam",["Straight Record"],[],"","","Find the missing helmet by the wreck in the Formicai Hills and return it to the memorial.",0],
+["Market Correction","Tian Wen","Buried City",["Marked For Death"],[],"","","Find the cache near Marano Station and sabotage it.",1],
+["A Balanced Harvest","Celeste","Dam",["Eyes in the Sky"],[],"","","Search Lab 1, above reception in Research & Administration.",1],
+["After Rain Comes","Celeste","Buried City",["Eyes in the Sky"],[["Battery",2],["Wires",5]],"","","Repair the flooded solar panels near the Grandioso Apartments.",0],
+["Echoes Of Victory Ridge","Celeste","Dam",["Keeping The Memory"],[],"Major Aiva's Patch","","Search the hideout under the broken highway at Victory Ridge.",1],
+["Eyes On The Prize","Tian Wen","Buried City",["Market Correction"],[["Wires",3]],"","","Rewire the solar panel on the roof terrace south-west of Southern Station. Look for blue tarps.",0],
+["Industrial Espionage","Tian Wen","Buried City",["Eyes On The Prize"],[],"","","Collect the gun from Tian Wen's cache near the Outskirts Gas Station, then plant it and a bug in the rival cache.",0],
+["Untended Garden","Celeste","Dam",["A Balanced Harvest"],[],"","","Get the data from a Hydroponic Dome and upload it at any Field Depot.",1],
+["The Root of the Matter","Celeste","Buried City",["Untended Garden"],[],"Experimental Seed Sample","","Search the seed vault in the Research Building.",1],
+["Unexpected Initiative","Tian Wen","Buried City",["Echoes Of Victory Ridge","Industrial Espionage"],[],"Moisture Meter, Nutrient Meter","","Find one meter on the Grandioso Apartments roof and the other in Piazza Roma's rooftop gardens.",1],
+["A Symbol of Unification","Celeste","Dam",["Unexpected Initiative"],[],"Raider Flag","","Find the flag at the Formicai Outpost and raise it on the platform above the Red Lake.",1],
+["Celeste's Journals","Celeste","Dam",["A Symbol of Unification"],[],"2 Celeste's Journal","","Find the journals at the South Swamp Outpost and the northern outpost above the Red Lakes.",1],
+["Out Of The Shadows","Shani","Any map",["A Symbol of Unification","Sparks Fly"],[["Rocketeer Driver",1]],"","","Destroy a Rocketeer and take its driver.",0],
+["The Major's Footlocker","Tian Wen","Dam",["A Symbol of Unification"],[],"Major Aiva's Mementos","","Search the apartments north-west of the dam.",1],
+["Back on Top","Tian Wen","Dam, Buried City, Spaceport, Blue Gate",["Celeste's Journals","Eyes in the Sky","The Major's Footlocker"],[],"","","Mark Dam's Pattern House, Blue Gate's white lookout tower, Spaceport's South Trench Tower and the mural building in Buried City.",0],
+["Our Presence up There","Shani","Dam",["Back on Top"],[],"","","Turn on the power at the Pattern House and finish the antenna on its roof.",1],
+["Lost In Transmission","Shani","Spaceport",["Our Presence up There"],[],"","","Climb Control Tower A6 and connect from the terminal at the top.",1],
+["Communication Hideout","Shani","Buried City",["Lost In Transmission"],[],"","","Put the missing battery cell in the generator at Old Town's Red Tower, turn it on, then start the antenna terminal.",1]]],
 ["Frigate","Starts after Off The Radar.",[
-["Boarding The Frigate","Celeste","Frigate",["Off The Radar"],[],"",""],
-["To The Skies","Apollo","Dam, Blue Gate, Spaceport, Riven Tides",["Off The Radar"],[["ARC Performance Steel",1],["ARC Synthetic Resin",1],["ARC Thermo Lining",1],["Pop Trigger",1]],"",""],
-["Disrupting The Frigate","Celeste","Frigate",["Boarding The Frigate"],[],"",""]]],
+["Boarding The Frigate","Celeste","Frigate",["Off The Radar"],[],"","","Get on top of the Frigate, and damage a Hydra, a Vaporizer and a Rocketeer.",0],
+["To The Skies","Apollo","Dam, Blue Gate, Spaceport, Riven Tides",["Off The Radar"],[["ARC Performance Steel",1],["ARC Synthetic Resin",1],["ARC Thermo Lining",1],["Pop Trigger",1]],"","","Scan a crashed Probe and a Courier, find the Gondola Prototype, then install the four parts and activate it.",0],
+["Disrupting The Frigate","Celeste","Frigate",["Boarding The Frigate"],[],"","","Destroy the Frigate's power cores and loot its cargo. Also destroy a Hydra, 2 Rocketeers and 2 Vaporizers.",0]]],
 ["Blue Gate","Starts after Off The Radar. Map opens at 18 rounds.",[
-["A First Foothold","Apollo","Blue Gate",["Off The Radar"],[],"",""],
-["Reduced to Rubble","Shani","Blue Gate",["A First Foothold"],[],"",""],
-["With A Trace","Shani","Blue Gate",["Reduced to Rubble"],[],"",""],
-["The Clean Dream","Apollo","Spaceport, Blue Gate",["With A Trace"],[],"Purification System Blueprint",""],
-["A Prime Specimen","Shani","Blue Gate",["The Clean Dream"],[],"","2 ARC Powercell"],
-["Keeping an Eye Out","Celeste","Blue Gate",["The Clean Dream"],[],"",""],
-["Outstanding Balance","Tian Wen","Blue Gate",["The Clean Dream"],[],"Dodger's Note",""],
-["Settled in Full","Tian Wen","Any map",["Outstanding Balance"],[["Bastion Cell",1]],"",""]]],
+["A First Foothold","Apollo","Blue Gate",["Off The Radar"],[],"","","Fix four spots: the deck near the Ridgeline, the terminal near the Olive Grove, the church roof dishes and the roof near Trapper's Glade.",0],
+["Reduced to Rubble","Shani","Blue Gate",["A First Foothold"],[],"","","Photograph the Collapsed Highway, then follow the destruction through the Broken Earth to the ARC machines.",0],
+["With A Trace","Shani","Blue Gate",["Reduced to Rubble"],[],"","","Search the Barren Clearing, then inspect the Adorned Wreckage and the communications device.",0],
+["The Clean Dream","Apollo","Spaceport, Blue Gate",["With A Trace"],[],"Purification System Blueprint","","Search 2 containers in Spaceport's tunnels, then check the system in Blue Gate's Maintenance Bunker and find its blueprint.",0],
+["A Prime Specimen","Shani","Blue Gate",["The Clean Dream"],[],"","2 ARC Powercell","Interact with an ARC Deforester, then loot one.",1],
+["Keeping an Eye Out","Celeste","Blue Gate",["The Clean Dream"],[],"","","Find Bilguun's shelter by the collapsed highway, south of the Barren Clearing.",0],
+["Outstanding Balance","Tian Wen","Blue Gate",["The Clean Dream"],[],"Dodger's Note","","Search Dodger's stash in the Traffic Tunnel and the deal spot by the Pilgrim's Peak antenna.",1],
+["Settled in Full","Tian Wen","Any map",["Outstanding Balance"],[["Bastion Cell",1]],"","","Destroy a Bastion and bring its cell to Tian Wen.",0]]],
 ["Riven Tides","Starts after Off The Radar. Map opens at 20 rounds.",[
-["Battening Down","Apollo","Riven Tides",["Off The Radar"],[],"",""],
-["Shoring Up Defenses","Apollo","Riven Tides",["Off The Radar"],[["ARC Alloy",1]],"",""],
-["Celeste's Childhood Drawings","Lance","Riven Tides",["Shoring Up Defenses"],[],"",""],
-["Celeste's Teenage Rebellion","Celeste","Riven Tides",["Celeste's Childhood Drawings"],[],"",""]]],
+["Battening Down","Apollo","Riven Tides",["Off The Radar"],[],"","","Photograph the seawall cracks, sample the shore near the hotel beach and fix the oil pipe in the north-east.",0],
+["Shoring Up Defenses","Apollo","Riven Tides",["Off The Radar"],[["ARC Alloy",1]],"","","Destroy 5 Wasps and 3 Fireflies, reinforce the structure on a Stacking Yard crane and board up the hotel windows.",0],
+["Celeste's Childhood Drawings","Lance","Riven Tides",["Shoring Up Defenses"],[],"","","Search Celeste's room in Hotel Panorama Azzurro, then find drawings on the third Customs House roof and at the Quay.",0],
+["Celeste's Teenage Rebellion","Celeste","Riven Tides",["Celeste's Childhood Drawings"],[],"","","Signal from the Mulatierra Hill tower and spot 3 ARC, search the Raider Camp near the hotel, then repair the generator at the harbor antenna.",0]]],
 ["Stella Montis","Starts after A Bad Feeling. Map opens at 24 rounds.",[
-["In My Image","Lance","Stella Montis",["A Bad Feeling"],[],"",""],
-["Cold Storage","Shani","Stella Montis",["In My Image"],[],"Old World Books",""],
-["Snap and Salvage","Tian Wen","Stella Montis",["Cold Storage"],[["Flow Controller",1],["Magnetron",1]],"",""],
-["With A View","Shani","Stella Montis",["Snap and Salvage"],[["Ion Sputter",1],["Rotary Encoder",1]],"",""],
-["Movie Night","Apollo","Any map",["With A View"],[["Portable TV",1]],"Stack Of Movie Tapes",""],
-["Stable Housing","Tian Wen","Stella Montis",["With A View"],[],"Project Heartwood Blueprints",""]]],
+["In My Image","Lance","Stella Montis",["A Bad Feeling"],[],"","","Go to Stella Montis and search 3 Androids.",0],
+["Cold Storage","Shani","Stella Montis",["In My Image"],[],"Old World Books","","Search a J Kozma Ventures container for the books.",1],
+["Snap and Salvage","Tian Wen","Stella Montis",["Cold Storage"],[["Flow Controller",1],["Magnetron",1]],"","","Photograph a Rover in the Sandbox, search the Security Checkpoint papers by the Lobby, then hand in the two parts.",0],
+["With A View","Shani","Stella Montis",["Snap and Salvage"],[["Ion Sputter",1],["Rotary Encoder",1]],"","","Use the encoder in a Control Room near the Assembly Line, check the computer there, then hand in the Ion Sputter.",0],
+["Movie Night","Apollo","Stella Montis",["With A View"],[["Portable TV",1]],"Stack Of Movie Tapes","","Hand in a TV, and find movie tapes in Stella Montis' Cultural Archives.",1],
+["Stable Housing","Tian Wen","Stella Montis",["With A View"],[],"Project Heartwood Blueprints","","Find the safe near the Security Bridge, print its key in the fourth-floor control room and take what's inside.",1]]],
 ["Pendola Pass","Starts after Off The Radar. Map opens at 25 rounds.",[
-["Clean Hands","Nomadic Envoys","Pendola Pass",["Off The Radar"],[],"Equatorial Sundial",""],
-["Exploring Pendola Pass","Celeste","Pendola Pass",["Off The Radar"],[["Wires",1]],"",""],
-["Sizing Things Up","Celeste","Pendola Pass",["Off The Radar"],[["ARC Conductive Coupler",1]],"",""],
-["Taking Stock","Nomadic Envoys","Stella Montis, Spaceport, Dam, Buried City",["Clean Hands"],[["Industrial Battery",3]],"",""],
-["Tracks Of The Beast","Shani","Pendola Pass",["Exploring Pendola Pass"],[],"","1 Skulker Targeter"],
-["Wires Crossed","Celeste","Blue Gate, Spaceport, Buried City",["Exploring Pendola Pass"],[["Sentinel Firing Core",1],["Snitch Scanner",1],["Surveyor Vault",1]],"",""],
-["A Path Not Yours","Nomadic Envoys","Blue Gate",["Taking Stock"],[],"Broken Compass",""],
-["Bait, Fetch, Blast","Apollo","Pendola Pass",["Tracks Of The Beast"],[["Bully Fragmenter",1]],"",""],
-["Belly Of The Beast","Shani","Pendola Pass",["Sizing Things Up","Tracks Of The Beast"],[],"",""],
-["Ruins And Reverberations","Celeste","Pendola Pass",["Wires Crossed"],[["Spotter Relay",1]],"",""],
-["Divided","Nomadic Envoys","Pendola Pass",["A Path Not Yours","Ruins And Reverberations"],[],"",""]]],
+["Clean Hands","Nomadic Envoys","Pendola Pass",["Off The Radar"],[],"Equatorial Sundial","","Search the Nomad camp under the Railyard, then carry the sundial to the top of Old Town's church.",1],
+["Exploring Pendola Pass","Celeste","Pendola Pass",["Off The Radar"],[["Wires",1]],"","","Destroy 20 ARC, search the Observatory control room, wire up the Railyard's tallest tower and search 3 Commissary containers.",0],
+["Sizing Things Up","Celeste","Pendola Pass",["Off The Radar"],[["ARC Conductive Coupler",1]],"","","Photograph and inspect the Emperor's legs and the probe by Almatera Station, then search the Harvester Payload at its base.",0],
+["Taking Stock","Nomadic Envoys","Stella Montis, Spaceport, Dam, Buried City",["Clean Hands"],[["Industrial Battery",3]],"","","Photograph Stella Montis' Atrium sculpture and a Baron Husk at Spaceport. Ping a Bombardier on Dam or a Bastion in Buried City.",0],
+["Tracks Of The Beast","Shani","Pendola Pass",["Exploring Pendola Pass"],[],"","1 Skulker Targeter","Follow the Northern Tracks to the destroyed station, then ping a Bully and a Skulker.",1],
+["Wires Crossed","Celeste","Blue Gate, Spaceport, Buried City",["Exploring Pendola Pass"],[["Sentinel Firing Core",1],["Snitch Scanner",1],["Surveyor Vault",1]],"","","Attach the scanner at Pilgrim's Peak (Blue Gate), the vault on the Launch Towers (Spaceport) and the core on the Grandioso Apartments (Buried City).",0],
+["A Path Not Yours","Nomadic Envoys","Blue Gate",["Taking Stock"],[],"Broken Compass","","Follow the Nomad trail from the Highway Collapse to the hideout and dig out the buried cache.",0],
+["Bait, Fetch, Blast","Apollo","Pendola Pass",["Tracks Of The Beast"],[["Bully Fragmenter",1]],"","","Destroy a Bully, including a head and 4 legs, and bring Apollo its fragmenter.",0],
+["Belly Of The Beast","Shani","Pendola Pass",["Sizing Things Up","Tracks Of The Beast"],[],"","","Get an Emperor Gateway Conduit, go inside the Emperor, explore it, search 5 containers and take a unique item.",0],
+["Ruins And Reverberations","Celeste","Pendola Pass",["Wires Crossed"],[["Spotter Relay",1]],"","","Connect the relay to the Observatory's roof antenna, weld the wires under the control room, then activate it.",1],
+["Divided","Nomadic Envoys","Pendola Pass",["A Path Not Yours","Ruins And Reverberations"],[],"","","Find Nomad recordings at the Loading Platforms, Weather Station, Dispatch Tower and Almatera Station.",0]]],
 ["Main line, part 2","Carries on from part 1.",[
-["Water Troubles","Celeste","Dam",["After Rain Comes","The Root of the Matter"],[],"",""],
-["Source Of The Contamination","Celeste","Dam",["Water Troubles"],[],"",""],
-["Switching The Supply","Celeste","Spaceport",["Source Of The Contamination"],[],"",""],
-["A Warm Place To Rest","Apollo","Buried City",["Switching The Supply"],[],"",""],
-["Prescriptions of the Past","Lance","Spaceport",["A Warm Place To Rest"],[],"",""],
-["Power Out","Celeste","Spaceport",["Prescriptions of the Past"],[],"",""],
-["Flickering Threat","Celeste","Dam",["Power Out"],[],"",""],
-["Into The Fray","Shani","Any map",["Communication Hideout","Water Troubles"],[["Leaper Pulse Unit",1]],"",""],
-["Bees!","Celeste","Blue Gate",["Flickering Threat"],[],"",""],
-["Combat Recon","Shani","Buried City",["Into The Fray","Out Of The Shadows"],[["Spotter Relay",1]],"",""],
-["Paving The Way","Apollo","Dam, Buried City, Blue Gate",["Into The Fray"],[],"",""],
-["Bombing Run","Shani","Any map",["Combat Recon"],[["Bombardier Cell",1]],"",""],
-["Deciphering The Data","Shani","Spaceport",["Paving The Way"],[],"",""],
-["Espresso","Apollo","Any map",["Bees!"],[],"Espresso Machine Parts",""],
-["Groundbreaking","Apollo","Blue Gate",["Deciphering The Data"],[],"",""],
-["Life Of A Pharmacist","Lance","Buried City",["Espresso"],[],"",""],
-["A Dead End","Shani","Blue Gate",["Groundbreaking"],[],"Dusty Film Reel",""],
-["A Toxic Trail","Shani","Dam",["Life Of A Pharmacist"],[],"",""],
-["Tribute To Toledo","Celeste","Any map",["Life Of A Pharmacist"],[["Power Rod",1]],"",""],
-["Worth Your Salt","Celeste","Spaceport",["Groundbreaking"],[],"",""],
-["A Rising Tide","Celeste","Buried City, Dam",["A Dead End"],[],"",""],
-["Digging Up Dirt","Celeste","Buried City",["Tribute To Toledo"],[],"",""],
-["Fragmented Logs","Shani","Stella Montis",["A Dead End","Dust on the Wires"],[["Electrical Components",1]],"",""],
-["On Deaf Ears","Lance","Stella Montis",["Snap and Salvage","Worth Your Salt"],[],"",""],
-["The Stench Of Corruption","Shani","Spaceport",["A Toxic Trail"],[],"Flushing Terminal Key",""],
-["Building A Library","Apollo","Buried City",["Digging Up Dirt"],[],"3 Library Book",""],
-["Furtive Meetings","Shani","Stella Montis",["Fragmented Logs"],[],"Secret Meeting Info",""],
-["On The Map","Lance","Spaceport",["On Deaf Ears"],[],"",""],
-["Turnabout","Celeste","Spaceport",["Digging Up Dirt"],[],"",""],
-["A New Type Of Plant","Lance","Dam",["Building A Library"],[],"Possibly Toxic Plant",""],
-["Last Entry","Shani","Stella Montis",["Furtive Meetings"],[],"Official Shutdown Documentation, Seed Vault Box Key",""],
-["Armored Transports","Tian Wen","Blue Gate",["A New Type Of Plant","With A Trace"],[],"",""],
-["Line in the Sand","Celeste","Buried City",["Last Entry"],[],"",""],
-["Safe Harbor","Tian Wen","Riven Tides",["Line in the Sand"],[],"Precision Gimbal",""],
-["A Wrench in the Works","Celeste","Spaceport",["Safe Harbor"],[],"",""],
-["Home To Roost","Shani","Blue Gate",["A Wrench in the Works"],[],"",""],
-["Someone Else's Shoes","Celeste","Stella Montis",["Home To Roost"],[],"",""],
-["Empathetic Prototypes","Lance","Spaceport",["Someone Else's Shoes"],[],"Project Pathos Empathy Core",""],
-["When Everything Falls","Shani","Spaceport",["Empathetic Prototypes"],[],"",""]]],
+["Water Troubles","Celeste","Dam",["After Rain Comes","The Root of the Matter"],[],"","","Take a water sample in the Flood Access Tunnel under the Red Lake Balcony.",1],
+["Source Of The Contamination","Celeste","Dam",["Water Troubles"],[],"","","Search the Flood Spill Intake near the swamp, by the Water Treatment building.",0],
+["Switching The Supply","Celeste","Spaceport",["Source Of The Contamination"],[],"","","Turn the valve in the tunnels under Spaceport.",1],
+["A Warm Place To Rest","Apollo","Buried City",["Switching The Supply"],[],"","","Search the Abandoned Highway Camp and follow the red markers to the grave.",0],
+["Prescriptions of the Past","Lance","Spaceport",["A Warm Place To Rest"],[],"","","Search the Medical Exam Room in the Departure Building for records.",1],
+["Power Out","Celeste","Spaceport",["Prescriptions of the Past"],[],"","","Look for the engineer at the substation south of Spaceport, then fit the fuse and restore power.",1],
+["Flickering Threat","Celeste","Dam",["Power Out"],[],"","","Repair the generator, find the Ventilation Shaft, then flip the switch under the stairs.",0],
+["Into The Fray","Shani","Any map",["Communication Hideout","Water Troubles"],[["Leaper Pulse Unit",1]],"","","Destroy a Leaper and take its pulse unit.",0],
+["Bees!","Celeste","Blue Gate",["Flickering Threat"],[],"","","Search the bee hives around the Olive Grove.",1],
+["Combat Recon","Shani","Buried City",["Into The Fray","Out Of The Shadows"],[["Spotter Relay",1]],"","","Scout the Parking Garage stairs, the buses near Marano Park and the Main Street attics, then destroy 2 Spotters.",0],
+["Paving The Way","Apollo","Dam, Buried City, Blue Gate",["Into The Fray"],[],"","","Find the researcher's note at an ENELICA building, then search the flat above the Convinio in Piazza Roma.",0],
+["Bombing Run","Shani","Any map",["Combat Recon"],[["Bombardier Cell",1]],"","","Destroy a Bombardier and bring its cell to Shani.",0],
+["Deciphering The Data","Shani","Spaceport",["Paving The Way"],[],"","","Use the decryptor in the Fuel Control Building, then on the top floor of the Arrival Building.",0],
+["Espresso","Apollo","Any map",["Bees!"],[],"Espresso Machine Parts","","Take parts from an espresso machine for Apollo.",1],
+["Groundbreaking","Apollo","Blue Gate",["Deciphering The Data"],[],"","","Search the locked room at Pilgrim's Peak, then find and photograph the building on its whiteboard. Needs the Communication Tower Key.",0],
+["Life Of A Pharmacist","Lance","Buried City",["Espresso"],[],"","","Document the pharmacist's hobbies, family, taste and skills at Arbusto Farmacia, by the collapsed highway.",0],
+["A Dead End","Shani","Blue Gate",["Groundbreaking"],[],"Dusty Film Reel","","Search the locked room in MANTIKOR's underground facilities for the film reel.",1],
+["A Toxic Trail","Shani","Dam",["Life Of A Pharmacist"],[],"","","From the intake below Water Treatment Control, search the swamp, photograph the barrel truck and search its trunk.",0],
+["Tribute To Toledo","Celeste","Any map",["Life Of A Pharmacist"],[["Power Rod",1]],"","","Bring Celeste a Power Rod.",0],
+["Worth Your Salt","Celeste","Spaceport",["Groundbreaking"],[],"","","Find the Battery Prototype high up in Rocket Assembly, charge it at the Industrial Recharger and drop it off in the corner.",1],
+["A Rising Tide","Celeste","Buried City, Dam",["A Dead End"],[],"","","Check the foreman's logbook south of Piazza Roma, then search the Controlled Access Zone at Dam's Power Generation Complex.",0],
+["Digging Up Dirt","Celeste","Buried City",["Tribute To Toledo"],[],"","","Find the Dead Drop in the courtyard of the Santa Maria Houses in Old Town.",0],
+["Fragmented Logs","Shani","Stella Montis",["A Dead End","Dust on the Wires"],[["Electrical Components",1]],"","","Repair the terminal in a Robotic Sandbox control room, turn on power in a nearby backroom, then start the Cultural Archives terminal.",0],
+["On Deaf Ears","Lance","Stella Montis",["Snap and Salvage","Worth Your Salt"],[],"","","Check the reception computers, the lecture hall notes, the Medical Research computers and the logs in the Assembly Workshops.",0],
+["The Stench Of Corruption","Shani","Spaceport",["A Toxic Trail"],[],"Flushing Terminal Key","","Search the staff locker room in the Departure Building's south-west lobby, then use the key at a Flushing Terminal in the tunnels.",1],
+["Building A Library","Apollo","Buried City",["Digging Up Dirt"],[],"3 Library Book","","Find a romance, a detective and an adventure book in the City Center library.",1],
+["Furtive Meetings","Shani","Stella Montis",["Fragmented Logs"],[],"Secret Meeting Info","","Search three hidden meeting spots around Medical Research, Robotic Sandbox B, the Seed Vault and Cultural Archives.",1],
+["On The Map","Lance","Spaceport",["On Deaf Ears"],[],"","","Send your location from the snapped Fuel Lines, the Fuel Control antenna, the cactus patch and the Container Storage roof, then mark the tarped container.",0],
+["Turnabout","Celeste","Spaceport",["Digging Up Dirt"],[],"","","Upload the files from the North Trench Tower. You need its key.",0],
+["A New Type Of Plant","Lance","Dam",["Building A Library"],[],"Possibly Toxic Plant","","Find the plant near the Baron Husk in the Old Battleground.",1],
+["Last Entry","Shani","Stella Montis",["Furtive Meetings"],[],"Official Shutdown Documentation, Seed Vault Box Key","","Find the right Seed Vault workstation, get the key next door and open the deposit box.",1],
+["Armored Transports","Tian Wen","Blue Gate",["A New Type Of Plant","With A Trace"],[],"","","Find a patrol key card in the Checkpoint guard huts, then open an armored car in the Traffic Tunnel.",0],
+["Line in the Sand","Celeste","Buried City",["Last Entry"],[],"","","Find out why the train never reached Marano Station, then search the basement of the merchant's apartment.",0],
+["Safe Harbor","Tian Wen","Riven Tides",["Line in the Sand"],[],"Precision Gimbal","","Find the clue in the restaurant kitchen, match the sketch to its location and dig up the part.",1],
+["A Wrench in the Works","Celeste","Spaceport",["Safe Harbor"],[],"","","Search the buses near the western gate, then find the stash at the Water Towers.",0],
+["Home To Roost","Shani","Blue Gate",["A Wrench in the Works"],[],"","","Scan an Android at the back of the Traffic Tunnels, search MANTIKOR's locker room for the key, then enter the Confiscation Room.",0],
+["Someone Else's Shoes","Celeste","Stella Montis",["Home To Roost"],[],"","","Scan an Android, find the one in Medical Bay's Research Lab 3, then search the Western Tunnels Control Room.",0],
+["Empathetic Prototypes","Lance","Spaceport",["Someone Else's Shoes"],[],"Project Pathos Empathy Core","","Turn off the magnetic lock from the Trench Towers terminal, release the crate by hand and search it.",0],
+["When Everything Falls","Shani","Spaceport",["Empathetic Prototypes"],[],"","","Go to the Water Towers, then photograph seven spots, from a Security Booth to the launch platform.",0]]],
 ["Hidden quests","These have no listed quest before them. The First Nomads starts when you go near the sphere in the Hidden Bunker.",[
-["Nothing Ventured","Apollo","Any map",[],[["ARC Circuitry",6],["ARC Motion Core",6],["Comet Igniter",3],["Rocketeer Driver",3]],"",""],
-["The First Nomads","Shani","Spaceport, Blue Gate, Stella Montis",[],[],"",""],
-["Nothing Gained","Apollo","Any map",["Nothing Ventured"],[["Matriarch Reactor",1],["Queen Reactor",1]],"",""]]]];
+["Nothing Ventured","Apollo","Any map",[],[["ARC Circuitry",6],["ARC Motion Core",6],["Comet Igniter",3],["Rocketeer Driver",3]],"","","Destroy 3 Comets, 5 Rocketeers and 2 Sentinels, then hand in the parts.",0],
+["The First Nomads","Shani","Spaceport, Blue Gate, Stella Montis",[],[],"","","Trace a signal from Blue Gate's Security Wing and Pilgrim's Peak to Stella Montis, then explore the Hidden Bunker.",0],
+["Nothing Gained","Apollo","Any map",["Nothing Ventured"],[["Matriarch Reactor",1],["Queen Reactor",1]],"","","Destroy a Queen and a Matriarch and bring Apollo both reactors.",0]]]];
 const G=[...W,...QL.flatMap(l=>l[2].map(q=>["Quests",q[0],q[4],q,l[0]]))];
+const AREA={"Metal Parts":"Mechanical, Industrial, Electrical, Technological","Rubber Parts":"Mechanical, Industrial, Electrical","Rusted Tools":"Mechanical, Industrial","Mechanical Components":"Mechanical","Wasp Driver":"Wasp","Rusted Gear":"Industrial","Advanced Mechanical Components":"Mechanical","Sentinel Firing Core":"Sentinel","Radial Press":"Mechanical, Industrial","Magnetic Accelerator":"Exodus","Emperor Modulator":"Fallen Emperor","Plastic Parts":"Commercial, Residential, Technological","Fabric":"Commercial, Medical, Residential","Power Cable":"Electrical, Residential, Commercial","Electrical Components":"Electrical","Hornet Driver":"Hornet","Industrial Battery":"Industrial","Advanced Electrical Components":"Electrical","Bastion Cell":"Bastion","ARC Alloy":"any ARC","Cracked Bioscanner":"Medical","Durable Cloth":"Medical, Commercial","Tick Pod":"Tick","Rusted Shut Medical Kit":"Medical","Antiseptic":"Medical","Surveyor Vault":"Surveyor","Chemicals":"Mechanical, Residential, Medical","Synthesized Fuel":"Exodus","Crude Explosives":"Industrial, Security","Pop Trigger":"Pop","Laboratory Reagents":"Medical","Explosive Compound":"Industrial, Security","Rocketeer Driver":"Rocketeer","Damaged Heat Sink":"Technological","Snitch Scanner":"Snitch","Fried Motherboard":"Technological","Leaper Pulse Unit":"Leaper","ARC Powercell":"any ARC","Toaster":"Residential","ARC Motion Core":"Bastion, Leaper, Matriarch","Fireball Burner":"Fireball","Motor":"Mechanical","ARC Circuitry":"Bastion, Matriarch, Baron Husk","Bombardier Cell":"Bombardier","Dog Collar":"Residential","Lemon":"Nature areas, lemon trees","Apricot":"Nature areas, apricot trees","Prickly Pear":"Nature areas, prickly pear cactus","Olives":"Nature areas, olive trees","Cat Bed":"Commercial, Residential","Mushroom":"Nature","Very Comfortable Pillow":"Residential, Commercial","Steel Cable":"sold by Celeste","Sheet Metal":"sold by Celeste","Cable Stripper":"Mechanical, Industrial","Planks":"sold by Celeste","Hand Drill":"Mechanical, Industrial","Laser Level":"Mechanical, Industrial","Mini Pump":"Technological, Electrical","Calculator":"Technological, Electrical","Raider Logbook":"Raider","Skulker Targeter":"Skulker","Differential Microphone":"Technological, Electrical","Exodus Technical Handbook":"Exodus","Bully Fragmenter":"Bully","Thermal Shaker":"Technological, Electrical","ARC Data Module":"ARC","Frigate Inductor":"ARC Frigate","Battery":"Technological, Electrical","Wires":"Electrical, Technological","Comet Igniter":"Comet","Bicycle Pump":"Residential","Deflated Football":"Residential","Firefly Burner":"Firefly","Great Mullein":"Nature","Syringe":"Medical","ARC Performance Steel":"Hornet, Bastion, Bombardier","ARC Synthetic Resin":"Hornet, Firefly, Baron Husk","ARC Thermo Lining":"Comet, Fireball, Baron Husk","Flow Controller":"Exodus areas, Stella Montis","Magnetron":"Exodus areas, Stella Montis","Ion Sputter":"Exodus areas, Stella Montis","Rotary Encoder":"Exodus areas, Stella Montis","Portable TV":"Residential","ARC Conductive Coupler":"Harvester Payload, Rocketeer, Leaper","Spotter Relay":"Spotter","Power Rod":"Exodus","Matriarch Reactor":"Matriarch","Queen Reactor":"Queen"};
 const C={Workshop:"#4fc3c7",Scrappy:"#8bc34a","Outpost and research":"#f4c430",Quests:"#d94b3d"};
 let done={};try{done=JSON.parse(localStorage.getItem("arckeep"))||{}}catch(e){}
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem("arckeep",JSON.stringify(done))}catch(e){}}
-function tiles(){const t={};for(const[s,g,it]of G){if(done[g])continue;for(const[n,q]of it){t[n]=t[n]||{q:0,u:[],s};t[n].q+=q;t[n].u.push(g)}}
-const f=$("q").value.trim().toLowerCase();const order=Object.keys(C);
-const k=Object.keys(t).filter(n=>n.toLowerCase().includes(f)).sort((a,b)=>order.indexOf(t[a].s)-order.indexOf(t[b].s)||a.localeCompare(b));
-$("tiles").innerHTML=k.map(n=>`<div class="tile" style="--c:${C[t[n].s]}"><div class="n">${t[n].q}</div><div class="m">${n}</div><small>${t[n].u.join(", ")}</small></div>`).join("");
-$("none").textContent=k.length?"Card colour: blue workshop, green Scrappy, yellow Outpost, red quests only.":"Nothing on your remaining list matches."}
+let have={};try{have=JSON.parse(localStorage.getItem("arckeep-have"))||{}}catch(e){}
+function save(){try{localStorage.setItem("arckeep",JSON.stringify(done));localStorage.setItem("arckeep-have",JSON.stringify(have))}catch(e){}}
+let need={};
+function isNext(x){if(isQ(x))return isOpen(x);const n=st(x),l=lv(x);return !inSt(n).some(y=>!done[y[1]]&&lv(y)<l)&&(n!="Research"||l<2||!!done["Outpost Room "+l])}
+function tile(n){const t=need[n];return `<div class="tile" data-n="${n}" style="--c:${C[t.s]}"><div class="n"></div><div class="m">${n}</div>${t.now?`<small class="ink">Now: ${t.now} for ${t.nu.join(", ")}</small>`:""}${t.u.length?`<small>${t.now?"Later: ":""}${t.u.join(", ")}</small>`:""}${AREA[n]?`<small>Find: ${AREA[n]}</small>`:""}<div class="have"><button data-d="-1" aria-label="One less ${n}">−</button><input inputmode="numeric" aria-label="How many ${n} you have" value="${have[n]||0}"><button data-d="1" aria-label="One more ${n}">+</button></div></div>`}
+function paint(d){const n=d.dataset.n,h=have[n]||0,q=need[n].q;d.classList.toggle("enough",h>=q);d.querySelector(".n").innerHTML=h>=q?`${q} <span>got enough</span>`:h?`${h} <span>of ${q}</span>`:q}
+function tiles(){need={};for(const x of G){if(done[x[1]])continue;const nx=isNext(x);for(const[n,q]of x[2]){const t=need[n]=need[n]||{q:0,now:0,u:[],nu:[],s:x[0]};t.q+=q;if(nx){t.now+=q;t.nu.push(x[1])}else t.u.push(x[1])}}
+const f=$("q").value.trim().toLowerCase(),order=Object.keys(C),k=Object.keys(need).filter(n=>n.toLowerCase().includes(f)).sort((a,b)=>order.indexOf(need[a].s)-order.indexOf(need[b].s)||a.localeCompare(b));
+const h=n=>have[n]||0,got=k.filter(n=>h(n)>=need[n].q),next=k.filter(n=>h(n)<need[n].now),later=k.filter(n=>!got.includes(n)&&!next.includes(n));
+for(const[id,box,a]of[["next","nextbox",next],["tiles","laterbox",later],["got","ready",got]]){$(id).innerHTML=a.map(tile).join("");$(box).classList.toggle("gone",!a.length)}
+$("ready").querySelector(".count").textContent=got.length;if(f&&got.length)$("ready").open=true;document.querySelectorAll(".tile").forEach(paint);
+$("none").textContent=k.length?"":"Nothing on your remaining list matches.";$("zero").disabled=!Object.values(have).some(Boolean)}
+function count(d,v){const n=d.dataset.n;v=Math.min(9999,Math.max(0,v||0));if(v)have[n]=v;else delete have[n];save();paint(d);$("zero").disabled=!Object.values(have).some(Boolean)}
 const st=x=>x[4]||x[1].replace(/ \d+$/,""),lv=x=>+x[1].match(/\d+$/)[0],isQ=x=>x[0]=="Quests";
 const names=[...new Set(G.map(st))],inSt=n=>G.filter(x=>st(x)==n),byName=Object.fromEntries(G.map(x=>[x[1],x]));
 const TITLE={"Outpost Room":"Outpost rooms"},HINT={Gunsmith:"Level 4 needs the Outpost.",Research:"Each level needs the matching Outpost level.",...Object.fromEntries(QL.map(l=>[l[0],l[1]]))};
-const list=a=>a.map(i=>i[1]+" "+i[0]).join(", ");let filter="all";
+const list=a=>a.map(i=>i[1]+" "+i[0]).join(", ");let filter="all",map="";
 function needs(x,s=new Set()){for(const p of x[3][3])if(!s.has(p)){s.add(p);needs(byName[p],s)}return s}
-function info(x){const[,who,map,after,items,find,opt]=x[3];return (items.length?`<small class="ink">Hand in: ${list(items)}</small>`:"")+(find?`<small>Find during the quest: ${find}</small>`:"")+(opt?`<small>Optional: ${opt}</small>`:"")+`<small>${who} · ${map}${after.length?" · after "+after.join(" and "):""}</small>`}
-function row(x){const n=st(x);return `<label><input type="checkbox" data-i="${G.indexOf(x)}"><span><b>${isQ(x)?x[1]:(n=="Outpost Room"?"Room ":"Level ")+lv(x)}</b>${isQ(x)?'<span class="tag">Open now</span>'+info(x):`<small>${list(x[2])}</small>`}</span></label>`}
+function info(x){const[,who,map,after,items,find,opt,what]=x[3];return `<small class="do">${what}</small>`+(items.length?`<small class="ink">Needs: ${list(items)}</small>`:"")+(find?`<small>Find during the quest: ${find}</small>`:"")+(opt?`<small>Optional: ${opt}</small>`:"")+`<small>${who} · ${map}${after.length?" · after "+after.join(" and "):""}</small>`}
+function row(x){const n=st(x);return `<label><input type="checkbox" data-i="${G.indexOf(x)}"><span><b>${isQ(x)?x[1]:(n=="Outpost Room"?"Room ":"Level ")+lv(x)}</b>${isQ(x)?'<span class="tag">Open now</span>'+(x[3][8]?'<span class="one">One round</span>':"")+info(x):`<small>${list(x[2])}</small>`}</span></label>`}
 function groups(){const wide=innerWidth>640;for(const[id,q]of[["groups",false],["lines",true]]){let first=true;$(id).innerHTML=names.filter(n=>isQ(inSt(n)[0])==q).map(n=>{const xs=inSt(n),left=!xs.every(x=>done[x[1]]),open=left&&(wide||first);if(left)first=false;
 return `<details class="card${q?" line":""}" data-n="${n}" style="--c:${C[xs[0][0]]}"${open?" open":""}><summary><h3>${TITLE[n]||n}</h3><span class="count"></span></summary><div class="prog"><i></i></div>${HINT[n]?`<p class="hint">${HINT[n]}</p>`:""}<div class="rows">${xs.map(row).join("")}</div></details>`}).join("")}sync()}
 function isOpen(x){return !done[x[1]]&&(x[3][3].length?x[3][3].every(p=>done[p]):x[4]!="Hidden quests")}
 function sync(){let shown=0;for(const d of document.querySelectorAll("#groups .card,#lines .card")){const xs=inSt(d.dataset.n),c=xs.filter(x=>done[x[1]]).length;d.classList.toggle("full",c==xs.length);
 d.querySelector(".count").textContent=c==xs.length?"All done":c+" of "+xs.length;d.querySelector(".prog i").style.width=100*c/xs.length+"%";let any=0;
 d.querySelectorAll("input").forEach(b=>{const x=G[b.dataset.i],l=b.closest("label");b.checked=!!done[x[1]];l.classList.toggle("on",b.checked);if(!isQ(x))return;
-const o=isOpen(x),ok=filter=="all"||(filter=="open"?o:x[2].length&&!b.checked);l.classList.toggle("open",o);l.classList.toggle("gone",!ok);if(ok)any++});
+const o=isOpen(x),on=x[3][2],ok=(filter=="all"||(filter=="open"?o:x[2].length&&!b.checked))&&(!map||on=="Any map"||on.split(", ").includes(map));l.classList.toggle("open",o);l.classList.toggle("gone",!ok);if(ok)any++});
 if(isQ(xs[0])){d.classList.toggle("gone",!any);shown+=any}}
-$("noq").textContent=shown?"":"No unfinished quests match.";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==filter));
+$("noq").textContent=shown?"":"No quests match these filters.";document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==filter));
 const t=G.filter(x=>done[x[1]]).length;$("total").textContent=t+" of "+G.length+" finished";$("reset").disabled=!t}
-let before,timer;const refresh=()=>{const h=$("finished"),y=h.getBoundingClientRect().top;save();sync();tiles();scrollBy({top:h.getBoundingClientRect().top-y,behavior:"instant"})};
+let before,timer;const snap=()=>({done:{...done},have:{...have}});const refresh=()=>{const h=$("finished"),y=h.getBoundingClientRect().top;save();sync();tiles();scrollBy({top:h.getBoundingClientRect().top-y,behavior:"instant"})};
 function toast(text,old){before=old;$("toast").firstElementChild.textContent=text;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,10000)}
-$("groups").onchange=$("lines").onchange=e=>{const x=G[e.target.dataset.i],on=e.target.checked,old={...done};let more=0;const set=k=>{if(!!done[k]!=on){done[k]=on;if(k!=x[1])more++}};set(x[1]);
+$("groups").onchange=$("lines").onchange=e=>{const x=G[e.target.dataset.i],on=e.target.checked,old=snap();let more=0;const used=[];const set=k=>{if(!!done[k]!=on){done[k]=on;if(k!=x[1])more++}};set(x[1]);
 if(!isQ(x)){for(const y of inSt(st(x)))if(on?lv(y)<lv(x):lv(y)>lv(x))set(y[1])}else if(on)needs(x).forEach(set);
-refresh();see();const w=isQ(x)?"quest":"level";toast((on?"Ticked ":"Unticked ")+x[1]+(more?` and ${more} ${on?"earlier":"later"} ${w}${more>1?"s":""}`:""),old)};
-$("toast").lastElementChild.onclick=()=>{done=before;$("toast").hidden=true;refresh();see()};
+if(on)for(const[n,q]of x[2]){const u=Math.min(q,have[n]||0);if(u){used.push(u+" "+n);have[n]-=u;if(!have[n])delete have[n]}}
+refresh();see();const w=isQ(x)?"quest":"level";toast((on?"Ticked ":"Unticked ")+x[1]+(more?` and ${more} ${on?"earlier":"later"} ${w}${more>1?"s":""}`:"")+(used.length?`. Took ${used.join(", ")} off your counts`:""),old)};
+$("toast").lastElementChild.onclick=()=>{done=before.done;have=before.have;$("toast").hidden=true;refresh();see()};
 $("filters").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;sync();if(f!="all")document.querySelectorAll("#lines .card").forEach(d=>d.open=true)};
 let picks=[];const plain=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,"");
 function plan(){const seen=new Set(picks),all=new Set();for(const n of picks)needs(byName[n],all);const clash=picks.find(n=>all.has(n));
@@ -228,8 +245,14 @@ const pick=i=>{picks.push(G[i][1]);$("see").value="";see();$("see").focus()};
 $("see").oninput=()=>see();$("see").onkeydown=e=>{const b=$("hits").firstElementChild;if(e.key=="Enter"&&b){e.preventDefault();pick(b.dataset.i)}};
 $("hits").onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.i)};
 $("picked").onclick=e=>{const b=e.target.closest("button");if(b){picks=picks.filter(n=>n!=G[b.dataset.i][1]);see();$("see").focus()}};
-$("apply").onclick=()=>{const p=plan(),old={...done};p.tick.forEach(n=>done[n]=true);p.later.forEach(n=>done[n]=false);picks=[];$("see").value="";filter="open";refresh();document.querySelectorAll("#lines .card").forEach(d=>d.open=true);
+$("apply").onclick=()=>{const p=plan(),old=snap();p.tick.forEach(n=>done[n]=true);p.later.forEach(n=>done[n]=false);picks=[];$("see").value="";filter="open";refresh();document.querySelectorAll("#lines .card").forEach(d=>d.open=true);
 see("Done. The quests below should be open for you. If one isn't in your game, either its map isn't open yet or you've already finished it. If you've finished it, tick it.");toast(`Ticked ${p.tick.length}${p.later.length?` and unticked ${p.later.length}`:""} quest${p.tick.length+p.later.length>1?"s":""}`,old)};
+$("keepers").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const d=b.closest(".tile"),i=d.querySelector("input");count(d,(have[d.dataset.n]||0)+ +b.dataset.d);i.value=have[d.dataset.n]||0};
+$("keepers").oninput=e=>{const d=e.target.closest(".tile");if(d)count(d,parseInt(e.target.value.replace(/\D/g,""),10))};
+$("keepers").addEventListener("focusin",e=>{if(e.target.matches(".have input"))e.target.select()});
+$("zero").onclick=()=>{if(!confirm("Set all your counts back to 0? You can't undo this."))return;have={};$("toast").hidden=true;refresh()};
+$("map").innerHTML+=["Dam","Buried City","Spaceport","Blue Gate","Riven Tides","Stella Montis","Pendola Pass","Frigate"].map(m=>`<option>${m}</option>`).join("");
+$("map").onchange=()=>{map=$("map").value;if(map)filter="open";sync();if(map)document.querySelectorAll("#lines .card").forEach(d=>d.open=true)};
 $("q").oninput=tiles;$("reset").onclick=()=>{if(!confirm("Untick everything? You can't undo this."))return;done={};$("toast").hidden=true;save();groups();tiles();see()};
 groups();tiles();
 </script></body></html>
