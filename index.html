@@ -22,6 +22,7 @@ label input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#2b7f83
 label.on b{text-decoration:line-through;color:var(--mut)}a{color:inherit}:focus-visible{outline:2px solid #2b9da2;outline-offset:2px}
 .line label b{display:inline}label.gone,.card.gone{display:none}label .ink{color:var(--ink)}.tag{display:none;margin-left:8px;padding:1px 8px;border-radius:99px;background:#2b7f83;color:#fff;font-size:11px;font-weight:700}label.open .tag{display:inline-block}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters button{min-height:40px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#seen{margin-top:12px}.pick{padding:0 12px 12px}.pick label{display:block;min-height:0;padding:0;cursor:default}.pick label:hover{background:none}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){margin:4px 0 10px}.chips button{min-height:40px;text-align:left}#picked button{background:var(--ink);color:var(--bg)}#apply:enabled{background:#2b7f83;border-color:#2b7f83;color:#fff}
 #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--bg)}#toast[hidden]{display:none}#toast button{color:inherit;border-color:currentColor}
 .jump{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:14px}
 button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
@@ -38,6 +39,9 @@ button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line
 <h2 id="finished">What have you finished?</h2><p>Ticking a level also ticks the earlier ones.</p>
 <div id="groups" class="cards"></div>
 <h2 id="quests">Quests</h2><p>Each questline is in unlock order. Ticking a quest also ticks every quest it needs, so start with the furthest one you've done.</p>
+<details class="card" id="seen" style="--c:#2b7f83"><summary><h3>Not sure where you are? Pick the quests you see</h3></summary><div class="pick">
+<label for="see">Type a quest that's in your game's quest list right now</label><input type="search" id="see" autocomplete="off" placeholder="For example: A Better Use"><div id="hits" class="chips"></div>
+<div id="picked" class="chips"></div><p id="plan" role="status"></p><button id="apply" disabled>Tick everything before these</button></div></details>
 <div class="filters" id="filters"><button data-f="all">All</button><button data-f="open">Open now</button><button data-f="items">Needs items</button></div><p id="noq"></p>
 <div id="lines" class="cards"></div><p class="jump"><button id="reset">Untick everything</button><a href="#keep">Back to the keep list</a></p>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
@@ -198,7 +202,7 @@ function row(x){const n=st(x);return `<label><input type="checkbox" data-i="${G.
 function groups(){const wide=innerWidth>640;for(const[id,q]of[["groups",false],["lines",true]]){let first=true;$(id).innerHTML=names.filter(n=>isQ(inSt(n)[0])==q).map(n=>{const xs=inSt(n),left=!xs.every(x=>done[x[1]]),open=left&&(wide||first);if(left)first=false;
 return `<details class="card${q?" line":""}" data-n="${n}" style="--c:${C[xs[0][0]]}"${open?" open":""}><summary><h3>${TITLE[n]||n}</h3><span class="count"></span></summary><div class="prog"><i></i></div>${HINT[n]?`<p class="hint">${HINT[n]}</p>`:""}<div class="rows">${xs.map(row).join("")}</div></details>`}).join("")}sync()}
 function isOpen(x){return !done[x[1]]&&(x[3][3].length?x[3][3].every(p=>done[p]):x[4]!="Hidden quests")}
-function sync(){let shown=0;for(const d of document.querySelectorAll(".card")){const xs=inSt(d.dataset.n),c=xs.filter(x=>done[x[1]]).length;d.classList.toggle("full",c==xs.length);
+function sync(){let shown=0;for(const d of document.querySelectorAll("#groups .card,#lines .card")){const xs=inSt(d.dataset.n),c=xs.filter(x=>done[x[1]]).length;d.classList.toggle("full",c==xs.length);
 d.querySelector(".count").textContent=c==xs.length?"All done":c+" of "+xs.length;d.querySelector(".prog i").style.width=100*c/xs.length+"%";let any=0;
 d.querySelectorAll("input").forEach(b=>{const x=G[b.dataset.i],l=b.closest("label");b.checked=!!done[x[1]];l.classList.toggle("on",b.checked);if(!isQ(x))return;
 const o=isOpen(x),ok=filter=="all"||(filter=="open"?o:x[2].length&&!b.checked);l.classList.toggle("open",o);l.classList.toggle("gone",!ok);if(ok)any++});
@@ -209,9 +213,23 @@ let before,timer;const refresh=()=>{const h=$("finished"),y=h.getBoundingClientR
 function toast(text,old){before=old;$("toast").firstElementChild.textContent=text;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,10000)}
 $("groups").onchange=$("lines").onchange=e=>{const x=G[e.target.dataset.i],on=e.target.checked,old={...done};let more=0;const set=k=>{if(!!done[k]!=on){done[k]=on;if(k!=x[1])more++}};set(x[1]);
 if(!isQ(x)){for(const y of inSt(st(x)))if(on?lv(y)<lv(x):lv(y)>lv(x))set(y[1])}else if(on)needs(x).forEach(set);
-refresh();const w=isQ(x)?"quest":"level";toast((on?"Ticked ":"Unticked ")+x[1]+(more?` and ${more} ${on?"earlier":"later"} ${w}${more>1?"s":""}`:""),old)};
-$("toast").lastElementChild.onclick=()=>{done=before;$("toast").hidden=true;refresh()};
+refresh();see();const w=isQ(x)?"quest":"level";toast((on?"Ticked ":"Unticked ")+x[1]+(more?` and ${more} ${on?"earlier":"later"} ${w}${more>1?"s":""}`:""),old)};
+$("toast").lastElementChild.onclick=()=>{done=before;$("toast").hidden=true;refresh();see()};
 $("filters").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;sync();if(f!="all")document.querySelectorAll("#lines .card").forEach(d=>d.open=true)};
-$("q").oninput=tiles;$("reset").onclick=()=>{if(!confirm("Untick everything? You can't undo this."))return;done={};$("toast").hidden=true;save();groups();tiles()};
+let picks=[];const plain=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,"");
+function plan(){const seen=new Set(picks),all=new Set();for(const n of picks)needs(byName[n],all);const clash=picks.find(n=>all.has(n));
+const later=G.filter(x=>isQ(x)&&done[x[1]]&&(seen.has(x[1])||[...needs(x)].some(p=>seen.has(p)))).map(x=>x[1]);return {clash,over:clash&&picks.find(n=>needs(byName[n]).has(clash)),tick:[...all].filter(n=>!done[n]),later}}
+function see(msg){const words=plain($("see").value).split(" ").filter(Boolean),btn=(n,x)=>`<button data-i="${G.indexOf(byName[n])}">${n}${x}</button>`;
+const hits=words.length?G.filter(x=>isQ(x)&&!picks.includes(x[1])&&words.every(w=>plain(x[1]).includes(w))).slice(0,8):[];
+$("hits").innerHTML=hits.map(x=>btn(x[1],"")).join("");$("picked").innerHTML=picks.map(n=>btn(n," ✕")).join("");const p=plan();$("apply").disabled=!picks.length||!!p.clash||!(p.tick.length+p.later.length);
+$("plan").textContent=msg||(words.length&&!hits.length?"No quest matches that. Try one word from its name.":!picks.length?"":p.clash?`${p.over} needs ${p.clash} finished first, so you shouldn't see both. Remove one.`:
+(p.tick.length?`Will tick ${p.tick.length}: ${p.tick.join(", ")}. `:"Everything before these is already ticked. ")+(p.later.length?`Will untick ${p.later.length}: ${p.later.join(", ")}.`:""))}
+const pick=i=>{picks.push(G[i][1]);$("see").value="";see();$("see").focus()};
+$("see").oninput=()=>see();$("see").onkeydown=e=>{const b=$("hits").firstElementChild;if(e.key=="Enter"&&b){e.preventDefault();pick(b.dataset.i)}};
+$("hits").onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.i)};
+$("picked").onclick=e=>{const b=e.target.closest("button");if(b){picks=picks.filter(n=>n!=G[b.dataset.i][1]);see();$("see").focus()}};
+$("apply").onclick=()=>{const p=plan(),old={...done};p.tick.forEach(n=>done[n]=true);p.later.forEach(n=>done[n]=false);picks=[];$("see").value="";filter="open";refresh();document.querySelectorAll("#lines .card").forEach(d=>d.open=true);
+see("Done. The quests below should be open for you. If one isn't in your game, either its map isn't open yet or you've already finished it. If you've finished it, tick it.");toast(`Ticked ${p.tick.length}${p.later.length?` and unticked ${p.later.length}`:""} quest${p.tick.length+p.later.length>1?"s":""}`,old)};
+$("q").oninput=tiles;$("reset").onclick=()=>{if(!confirm("Untick everything? You can't undo this."))return;done={};$("toast").hidden=true;save();groups();tiles();see()};
 groups();tiles();
 </script></body></html>
