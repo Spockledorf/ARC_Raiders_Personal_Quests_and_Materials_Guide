@@ -41,9 +41,9 @@ button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line
 <div class="rule"><b>Your loadout gear</b>Keep your guns, shields and good mods, plus a backup.</div></div>
 <p class="jump"><a href="#finished">Mark finished stations</a><a href="#quests">Mark finished quests</a><span id="total"></span></p>
 <h2 id="upgrade">What can I upgrade?</h2><p id="uphint"></p><div id="ups" class="ups"></div>
-<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><p>The big number is how many more you need. Put how many you have in the box. Ticking a level or quest takes its items off your count.</p><p id="none"></p>
+<h2 id="keep">Keep these</h2><input type="search" id="q" placeholder="Picked something up? Type its name"><div class="filters" id="mode"><button data-m="total">Total</button><button data-m="now">Unlocked now</button></div><p id="modehint"></p><p>The big number is how many more you need. Put how many you have in the box. Ticking a level or quest takes its items off your count.</p><p id="none"></p>
 <div id="keepers"><div id="nextbox"><h3 class="sub">Next up</h3><p>For your open quests and the next level of each station.</p><div class="tiles" id="next"></div></div>
-<div id="laterbox"><h3 class="sub">Later</h3><div class="tiles" id="tiles"></div></div>
+<div id="laterbox"><h3 class="sub">Later</h3><div class="tiles" id="tiles"></div></div><p id="laternote"></p>
 <details class="card" id="ready" style="--c:#2b7f83"><summary><h3>Got enough</h3><span class="count"></span></summary><p class="hint">Don't sell these yet. Keep them until you've used them.</p><div class="tiles" id="got"></div></details></div>
 <p>Card colour: blue workshop, green Scrappy, yellow Outpost, red quests only.</p><p class="jump"><button id="zero">Clear my counts</button></p>
 <h2 id="finished">What have you finished?</h2><p>Ticking a level also ticks the earlier ones.</p>
@@ -198,16 +198,22 @@ const C={Workshop:"#4fc3c7",Scrappy:"#8bc34a","Outpost and research":"#f4c430",Q
 let done={};try{done=JSON.parse(localStorage.getItem("arckeep"))||{}}catch(e){}
 const $=id=>document.getElementById(id);
 let have={};try{have=JSON.parse(localStorage.getItem("arckeep-have"))||{}}catch(e){}
+let mode="total";try{if(localStorage.getItem("arckeep-mode")=="now")mode="now"}catch(e){}
 function save(){try{localStorage.setItem("arckeep",JSON.stringify(done));localStorage.setItem("arckeep-have",JSON.stringify(have))}catch(e){}}
 let need={};
 function isNext(x){if(isQ(x))return isOpen(x);const n=st(x),l=lv(x);return !inSt(n).some(y=>!done[y[1]]&&lv(y)<l)&&(n!="Research"||l<2||!!done["Outpost Room "+l])}
-function tile(n){const t=need[n];return `<div class="tile" data-n="${n}" style="--c:${C[t.s]}"><div class="n"></div><div class="m">${n}</div>${t.now?`<small class="ink now"></small>`:""}${t.u.length?`<small>${t.now?"Later: ":""}${t.u.join(", ")}</small>`:""}${AREA[n]?`<small>Find: ${AREA[n]}</small>`:""}<div class="have"><button data-d="-1" aria-label="One less ${n}" title="One less">−</button><input inputmode="numeric" aria-label="How many ${n} you have" value="${have[n]||0}"><button data-d="1" aria-label="One more ${n}">+</button></div></div>`}
-function paint(d){const n=d.dataset.n,h=have[n]||0,q=need[n].q;d.classList.toggle("enough",h>=q);d.querySelector(".n").innerHTML=h>=q?"<span>Got all</span> "+q:`${q-h} <span>more</span>`;
-const w=d.querySelector(".now"),t=need[n];if(w)w.textContent=h>=t.now?`Now: enough for ${t.nu.join(", ")}`:`Now: ${t.now-h} more for ${t.nu.join(", ")}`}
+function tile(n){const t=need[n];return `<div class="tile" data-n="${n}" style="--c:${C[t.s]}"><div class="n"></div><div class="m">${n}</div>${t.now?`<small class="ink now"></small>`:""}${t.u.length?`<small class="later"></small>`:""}${AREA[n]?`<small>Find: ${AREA[n]}</small>`:""}<div class="have"><button data-d="-1" aria-label="One less ${n}" title="One less">−</button><input inputmode="numeric" aria-label="How many ${n} you have" value="${have[n]||0}"><button data-d="1" aria-label="One more ${n}">+</button></div></div>`}
+function paint(d){const n=d.dataset.n,h=have[n]||0,t=need[n],q=t.q,now=mode=="now";d.classList.toggle("enough",h>=q);
+d.querySelector(".n").innerHTML=h>=q?"<span>Got all</span> "+q:!now?`${q-h} <span>more total</span>`:h<t.now?`${t.now-h} <span>more now</span>`:t.now?"<span>Enough for now</span>":`${q-h} <span>more later</span>`;
+const w=d.querySelector(".now"),l=d.querySelector(".later"),nu=t.nu.join(", "),u=t.u.join(", ");
+if(w)w.textContent=now?"For "+nu:h>=t.now?"Now: enough for "+nu:`Now: ${t.now-h} more for ${nu}`;
+if(l)l.textContent=now&&t.now&&h<q?`Total: ${q-h} more, including ${u}`:(t.now?"Later: ":"")+u}
 function tiles(){need={};for(const x of G){if(done[x[1]])continue;const nx=isNext(x);for(const[n,q]of x[2]){const t=need[n]=need[n]||{q:0,now:0,u:[],nu:[],s:x[0]};t.q+=q;if(nx){t.now+=q;t.nu.push(x[1])}else t.u.push(x[1])}}
 const f=$("q").value.trim().toLowerCase(),order=Object.keys(C),k=Object.keys(need).filter(n=>n.toLowerCase().includes(f)).sort((a,b)=>order.indexOf(need[a].s)-order.indexOf(need[b].s)||a.localeCompare(b));
 const h=n=>have[n]||0,got=k.filter(n=>h(n)>=need[n].q),next=k.filter(n=>h(n)<need[n].now),later=k.filter(n=>!got.includes(n)&&!next.includes(n));
-for(const[id,box,a]of[["next","nextbox",next],["tiles","laterbox",later],["got","ready",got]]){$(id).innerHTML=a.map(tile).join("");$(box).classList.toggle("gone",!a.length)}
+for(const[id,box,a]of[["next","nextbox",next],["tiles","laterbox",later],["got","ready",got]]){$(id).innerHTML=a.map(tile).join("");$(box).classList.toggle("gone",!a.length||(box=="laterbox"&&mode=="now"&&!f))}
+const hid=mode=="now"&&!f?later.length:0;$("laternote").textContent=hid?`${hid} other item${hid>1?"s are":" is"} needed later. Don't sell ${hid>1?"them":"it"}: switch to Total to see ${hid>1?"them":"it"}.`:"";
+$("modehint").textContent=mode=="now"?"Only what your open quests and each station's next level need.":"Everything you have left, including quests and levels you haven't unlocked yet.";document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));
 $("ready").querySelector(".count").textContent=got.length;if(f&&got.length)$("ready").open=true;document.querySelectorAll(".tile").forEach(paint);
 ups();$("none").textContent=k.length?"":"Nothing on your remaining list matches.";$("zero").disabled=!Object.values(have).some(Boolean)}
 function ups(){const h=n=>have[n]||0,all=G.filter(x=>!isQ(x)&&!done[x[1]]&&isNext(x)).map(x=>({x,miss:x[2].filter(([n,q])=>h(n)<q),p:x[2].reduce((a,[n,q])=>a+Math.min(1,h(n)/q),0)/x[2].length}));
@@ -261,6 +267,7 @@ $("keepers").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const
 $("keepers").oninput=e=>{const d=e.target.closest(".tile");if(d)count(d,parseInt(e.target.value.replace(/\D/g,""),10))};
 $("keepers").addEventListener("focusin",e=>{if(e.target.matches(".have input"))e.target.select()});
 $("ups").onclick=e=>{const i=e.target.dataset.up;if(i)document.querySelector(`#groups input[data-i="${i}"]`).click()};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;try{localStorage.setItem("arckeep-mode",m)}catch(x){}tiles()};
 $("zero").onclick=()=>{if(!confirm("Set all your counts back to 0? You can't undo this."))return;have={};$("toast").hidden=true;refresh()};
 $("map").innerHTML+=["Dam","Buried City","Spaceport","Blue Gate","Riven Tides","Stella Montis","Pendola Pass","Frigate"].map(m=>`<option>${m}</option>`).join("");
 $("map").onchange=()=>{map=$("map").value;if(map)filter="open";sync();if(map)document.querySelectorAll("#lines .card").forEach(d=>d.open=true)};
